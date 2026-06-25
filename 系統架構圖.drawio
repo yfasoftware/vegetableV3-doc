@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="系統架構圖" id="arch_v2">
+    <mxGraphModel dx="867" dy="647" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="2336" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontStyle=1;fontSize=18;" value="妍發科技「菜籃子」系統架構（單晶片 MCU 直連 MQTT 上雲）" vertex="1">
+          <mxGeometry height="29" width="1430" x="52" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#2980B9;verticalAlign=top;align=left;fontStyle=1;fontSize=17;spacingLeft=10;spacingTop=6;arcSize=3;" value="☁️ 雲端" vertex="1">
+          <mxGeometry height="359" width="520" x="546" y="47" as="geometry" />
+        </mxCell>
+        <mxCell id="field" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F6F7;strokeColor=#7F8C8D;verticalAlign=top;align=left;fontStyle=1;fontSize=17;spacingLeft=10;spacingTop=6;arcSize=2;" value="🏭 現場設備（機台）" vertex="1">
+          <mxGeometry height="754" width="1508" x="52" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="mcu" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E6;strokeColor=#E67E22;verticalAlign=top;align=left;fontStyle=1;fontSize=16;spacingLeft=8;spacingTop=5;arcSize=3;" value="🧠 邊緣控制 (單晶片 MCU·韌體客製)" vertex="1">
+          <mxGeometry height="159" width="608" x="502" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_nut" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#9aa4ad;verticalAlign=top;align=left;fontStyle=1;fontSize=16;spacingLeft=8;spacingTop=5;arcSize=4;" value="🧪 養液滴定" vertex="1">
+          <mxGeometry height="218" width="442" x="104" y="733" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_light" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3EAFB;strokeColor=#9aa4ad;verticalAlign=top;align=left;fontStyle=1;fontSize=16;spacingLeft=8;spacingTop=5;arcSize=4;" value="💡 光照控制（燈距 + 調光）" vertex="1">
+          <mxGeometry height="218" width="442" x="585" y="733" as="geometry" />
+        </mxCell>
+        <mxCell id="mod_cli" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDF1E6;strokeColor=#9aa4ad;verticalAlign=top;align=left;fontStyle=1;fontSize=16;spacingLeft=8;spacingTop=5;arcSize=4;" value="🌡️ 局部微氣候" vertex="1">
+          <mxGeometry height="218" width="442" x="1066" y="733" as="geometry" />
+        </mxCell>
+        <mxCell id="phys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF6EC;strokeColor=#27AE60;verticalAlign=top;align=left;fontStyle=1;fontSize=16;spacingLeft=8;spacingTop=5;arcSize=3;" value="🌱 實體種植環境" vertex="1">
+          <mxGeometry height="205" width="1404" x="104" y="997" as="geometry" />
+        </mxCell>
+        <mxCell id="c_web" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2980B9;fontSize=16;" value="Web&lt;div&gt;（儀表板·配方建立·告警·批次履歷&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;·&lt;/span&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;能耗報表）&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="442" x="585" y="91" as="geometry" />
+        </mxCell>
+        <mxCell id="c_pg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2980B9;fontSize=16;" value="資料庫 (PostgreSQL)" vertex="1">
+          <mxGeometry height="57" width="442" x="584" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="c_mqtt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#2980B9;fontSize=16;" value="MQTT Server" vertex="1">
+          <mxGeometry height="51" width="442" x="582" y="339" as="geometry" />
+        </mxCell>
+        <mxCell id="energy" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#7F8C8D;fontSize=16;" value="⚡ 能耗監測（跨迴圈）&#xa;數位電表 → kWh" vertex="1">
+          <mxGeometry height="86" width="234" x="104" y="564" as="geometry" />
+        </mxCell>
+        <mxCell id="m_comm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#E67E22;fontSize=16;" value="MQTT Client · 配方落地&#xa;(QoS/LWT · 斷網續行)" vertex="1">
+          <mxGeometry height="94" width="260" x="520" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="m_safety" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E67E22;strokeWidth=1;fontSize=16;" value="安全設定&lt;br&gt;獨立回路開關優先" vertex="1">
+          <mxGeometry height="94" width="276" x="819" y="568" as="geometry" />
+        </mxCell>
+        <mxCell id="nut_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;strokeWidth=1;fontSize=16;" value="感測：pH · EC · N ·&amp;nbsp;P ·&amp;nbsp;K · 液位高低" vertex="1">
+          <mxGeometry height="70" width="390" x="130" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="nut_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2980B9;strokeWidth=1;fontSize=16;" value="執行：蠕動泵·循環泵" vertex="1">
+          <mxGeometry height="70" width="390" x="130" y="862" as="geometry" />
+        </mxCell>
+        <mxCell id="light_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA4AD;strokeWidth=1;fontSize=16;" value="感測：ToF · 光照計" vertex="1">
+          <mxGeometry height="70" width="390" x="611" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="light_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA4AD;strokeWidth=1;fontSize=16;" value="執行：升降馬達 · LED 調光" vertex="1">
+          <mxGeometry height="70" width="390" x="611" y="862" as="geometry" />
+        </mxCell>
+        <mxCell id="cli_s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E67E22;fontSize=16;strokeWidth=1;" value="感測：氣溫 · 水溫 · CO₂濃度" vertex="1">
+          <mxGeometry height="70" width="390" x="1092" y="779" as="geometry" />
+        </mxCell>
+        <mxCell id="cli_a" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E67E22;strokeWidth=1;fontSize=16;" value="執行：冷熱水· 對流風扇 · CO₂閥 · 水氧" vertex="1">
+          <mxGeometry height="70" width="390" x="1092" y="862" as="geometry" />
+        </mxCell>
+        <mxCell id="p_tank" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#27AE60;fontSize=16;" value="主水箱" vertex="1">
+          <mxGeometry height="86" width="247" x="156" y="1049" as="geometry" />
+        </mxCell>
+        <mxCell id="p_tray" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#27AE60;fontSize=16;" value="定植區" vertex="1">
+          <mxGeometry height="86" width="286" x="676" y="1049" as="geometry" />
+        </mxCell>
+        <mxCell id="p_plight" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#27AE60;fontSize=16;" value="植物燈" vertex="1">
+          <mxGeometry height="86" width="247" x="1170" y="1049" as="geometry" />
+        </mxCell>
+        <mxCell id="e_webpg" edge="1" parent="1" source="c_web" style="endArrow=classic;startArrow=classic;html=1;fontSize=13;" target="c_pg" value="讀儀表板 / 寫批次·配方">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pgmqtt" edge="1" parent="1" source="c_pg" style="endArrow=classic;startArrow=classic;html=1;fontSize=13;" target="c_mqtt" value="HTTP（規則引擎 / API）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mqtttls" edge="1" parent="1" source="c_mqtt" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#2980B9;strokeWidth=2;fontSize=14;" target="mcu" value="MQTT/TLS（配方下行 / telemetry / LWT）">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_energy" edge="1" parent="1" source="energy" style="endArrow=classic;html=1;dashed=1;fontSize=13;" target="mcu" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcu_nut" edge="1" parent="1" source="mcu" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#E67E22;fontSize=14;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;" target="mod_nut" value="">
+          <mxGeometry relative="1" x="0.0085" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_mcu_light" edge="1" parent="1" source="mcu" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#E67E22;" target="mod_light">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_mcu_cli" edge="1" parent="1" source="mcu" style="endArrow=classic;startArrow=classic;html=1;strokeColor=#E67E22;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="mod_cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_act" edge="1" parent="1" source="mod_light" style="endArrow=classic;html=1;strokeColor=#27AE60;fontSize=14;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="phys" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fb" edge="1" parent="1" source="phys" style="endArrow=classic;html=1;strokeColor=#27AE60;fontSize=14;exitX=0.5;exitY=0;entryX=0.5;entryY=1;edgeStyle=orthogonalEdgeStyle;" target="mod_cli" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_circ" edge="1" parent="1" source="p_tank" style="endArrow=classic;html=1;strokeColor=#27AE60;fontSize=13;startArrow=classic;startFill=1;" target="p_tray" value="&lt;span&gt;養液循環&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_lighting" edge="1" parent="1" source="p_plight" style="endArrow=classic;html=1;dashed=1;strokeColor=#27AE60;fontSize=13;" target="p_tray" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="1XhoaaOzyRQ_UrZLvH2y-5" edge="1" parent="1" source="c_mqtt" style="edgeStyle=none;curved=1;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=16;startSize=8;endSize=8;" target="c_mqtt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
